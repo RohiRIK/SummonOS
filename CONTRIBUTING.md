@@ -122,7 +122,7 @@ and deployment. Source-relative links should remain useful both in repository Ma
 
 ## Pull requests
 
-- Branch from `main`; never push to `main`.
+- Branch from `dev` and open pull requests against `dev`; never push to `main`. `main` only receives reviewed `dev` → `main` promotion pull requests at release time.
 - [Conventional commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `chore:` and so on.
 - Keep a pull request to one change. Say what a user sees before and after, and how you checked it
   (tests, previews, a run on a Mac). Screenshots help for any UI change.
