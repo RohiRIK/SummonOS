@@ -7,6 +7,9 @@ tags: [documentation, history]
 
 # Docs update log
 
+## 2026-12-29
+* **Update**: Hosted checks and visual QA run on macOS 26 only. macOS 15 is no longer tested; the minimum version in the packages is unchanged. Updated [Features](features.md), [Tools](tools.md) and [Workflow](workflow.md).
+
 ## 2026-11-13
 * **Release 0.2.6 (version bump)**: The combined preparation branch (security, manual, site) merges in one PR and `VERSION` becomes 0.2.6. Commit hashes on `main` changed after the history rewrite that removed a work email; doc links were updated in #127.
 

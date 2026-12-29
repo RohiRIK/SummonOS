@@ -530,8 +530,7 @@ What this repo gives you for building more apps ([`README.md`](../README.md), [`
 
 CI ([`swift.yml`](../.github/workflows/swift.yml)) runs on PRs, pushes to `main` and manual dispatch. New PR
 commits cancel older runs; pushes to `main` are not cancelled. [`tools/ci-plan.sh`](../tools/ci-plan.sh) selects
-only packages touched by a PR. Summon and macctl run on `macos-15` and `macos-26` with Xcode 26; raw template
-packages run on `macos-26` only. A template change also tests Summon, whose tests read the templates. Docs and
+only packages touched by a PR. All packages run on `macos-26` with Xcode 26. A template change also tests Summon, whose tests read the templates. Docs and
 workspace-tool changes skip package builds, while unknown files, workflow changes, pushes and manual runs
 build everything. Design-skill changes select their example-typecheck job; structural skill, workspace, shell,
 privacy and tooling checks run in the workspace job. A selected Summon build also runs the packaged identity
@@ -548,7 +547,7 @@ On disposable hosted runners its automated release/PR path also invokes the guar
 manual dispatch does not run that GUI step. A workflow definition is not proof its runtime gates passed.
 
 [`visual-qa.yml`](../.github/workflows/visual-qa.yml) opens the panel, Settings sections, Activity and sample
-crash alert in light/dark on hosted macOS 15/26 runners, uploading 14-day screenshots. It fails on missing or
+crash alert in light/dark on hosted macOS 26 runners, uploading 14-day screenshots. It fails on missing or
 wrong-theme captures but is not a merge gate and is not full keyboard, VoiceOver or Reduce Transparency acceptance.
 
 The docs bundle can be rendered as a searchable wiki-style site; see [documentation maintenance](documentation.md)

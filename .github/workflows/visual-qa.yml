@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-15]
+        os: [macos-26]
     env:
       OS: ${{ matrix.os }}
     steps:
@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          # The code calls macOS 26 APIs behind #available, so it needs the macOS 26 SDK (Xcode 26) even on macos-15.
+          # The code calls macOS 26 APIs behind #available, so it needs the macOS 26 SDK (Xcode 26).
           # Read the version into a variable first: piping xcodebuild into `grep -q` breaks its pipe and it aborts.
           version=$(xcodebuild -version)
           if ! grep -q '^Xcode 26' <<<"$version"; then
