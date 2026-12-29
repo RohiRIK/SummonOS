@@ -7,9 +7,13 @@ struct SummonCleanerTests {
     let fm = FileManager.default
     let now = Date(timeIntervalSince1970: 1_800_000_000)
 
+    /// Dates the folder too: creating it stamps the real date, and the cleaner counts a folder's own date.
     func file(_ url: URL, daysOld: Double) throws {
         try writeFile("x", to: url)
-        try fm.setAttributes([.modificationDate: now.addingTimeInterval(-daysOld * 86_400)], ofItemAtPath: url.path)
+        let date = now.addingTimeInterval(-daysOld * 86_400)
+        for path in [url.path, url.deletingLastPathComponent().path] {
+            try fm.setAttributes([.modificationDate: date], ofItemAtPath: path)
+        }
     }
 
     func task(_ id: String) -> RecurringTask {
@@ -18,8 +22,7 @@ struct SummonCleanerTests {
 
     func log(_ folder: URL, hoursOld: Double) throws -> URL {
         let url = folder.appendingPathComponent(UUID().uuidString + ".log")
-        try writeFile("x", to: url)
-        try fm.setAttributes([.modificationDate: now.addingTimeInterval(-hoursOld * 3600)], ofItemAtPath: url.path)
+        try file(url, daysOld: hoursOld / 24)
         return url
     }
 

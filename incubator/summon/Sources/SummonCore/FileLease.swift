@@ -52,6 +52,8 @@ public final class FileLease: Sendable {
         descriptor.withLock { descriptor in
             guard let fd = descriptor else { return }
             descriptor = nil
+            // A process being started can briefly hold a copy of the descriptor, and closing ours leaves the lock on it.
+            flock(fd, LOCK_UN)
             close(fd)
         }
     }
