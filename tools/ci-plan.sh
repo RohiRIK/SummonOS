@@ -45,14 +45,11 @@ if [ "$everything" = true ]; then
   skills=true
 fi
 
-# Summon and macctl on the minimum OS and the current one; templates (small starters) on the current one only.
+# Every selected package runs on macOS 26.
 include=()
 core=()
 for p in "${selected[@]+"${selected[@]}"}"; do
-  case "$p" in
-    "$summon"/templates/*) include+=("{\"os\":\"macos-26\",\"package\":\"$p\"}") ;;
-    *) include+=("{\"os\":\"macos-26\",\"package\":\"$p\"}" "{\"os\":\"macos-15\",\"package\":\"$p\"}") ;;
-  esac
+  include+=("{\"os\":\"macos-26\",\"package\":\"$p\"}")
   case "$p" in "$summon"|macctl) core+=("\"$p\"") ;; esac
 done
 

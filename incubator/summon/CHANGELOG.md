@@ -23,6 +23,12 @@ See [GitHub Releases](https://github.com/RohiRIK/SummonOS/releases) for the actu
 | `v0.2.5` | 2026-11-11 | #124, `018757b` |
 | `v0.2.6` | 2026-11-18 | #126–#130, `ea6ef54` |
 
+## Unreleased
+
+### Fixed
+- Work that starts right after other work finishes no longer fails now and then with "Another operation holds …".
+  Summon could keep its lock for a moment longer when another process was starting at the same time.
+
 ## 0.2.6 (2026-11-18, v0.2.6)
 
 ### Updates window

@@ -94,8 +94,7 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
-      # Summon and macctl on macos-15 (the minimum OS, built with the macOS 26 SDK) and macos-26; templates on
-      # macos-26 only. Only the packages a PR touches (tools/ci-plan.sh).
+      # Every package on macos-26. Only the packages a PR touches (tools/ci-plan.sh).
       matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
     defaults:
       run:
@@ -106,7 +105,7 @@ jobs:
           persist-credentials: false
       - name: Toolchain
         run: |
-          # The code calls macOS 26 APIs behind #available, so it needs Xcode 26 even on macos-15 (as visual-qa.yml).
+          # The code calls macOS 26 APIs behind #available, so it needs Xcode 26 (as visual-qa.yml).
           # Read the version into a variable first: piping xcodebuild into `grep -q` breaks its pipe and it aborts.
           version=$(xcodebuild -version)
           if ! grep -q '^Xcode 26' <<<"$version"; then

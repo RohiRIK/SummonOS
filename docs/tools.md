@@ -120,7 +120,7 @@ tools/local-ci.sh 42 && gh pr merge 42 --merge --delete-branch
 ## ci-plan.sh
 
 `tools/ci-plan.sh <event> <changed-files> <packages-json>` selects `swift.yml` jobs. A PR builds only the longest
-matching package path: Summon/macctl on macOS 15 and 26, templates on macOS 26 only. A template change also
+matching package path, on macOS 26. A template change also
 selects Summon; selected Summon enables packaged identity/Core lifecycle checking and the informational Xcode 27
 leg, while selected macctl enables that leg and the crash matrix. `.claude/` and `tools/check-skills.py` select
 design example typechecking. `docs/`, other `tools/`, `install.sh` and root/workspace Markdown skip package

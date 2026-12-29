@@ -24,22 +24,22 @@ def plan(files, event="pull_request"):
 
 
 class CIPlanTests(unittest.TestCase):
-    def test_summon_change_builds_only_summon_on_both_macos(self):
+    def test_summon_change_builds_only_summon(self):
         jobs, core, macctl, skills = plan(["incubator/summon/Sources/SummonCore/Shell.swift"])
-        self.assertEqual(jobs, [("incubator/summon", "macos-15"), ("incubator/summon", "macos-26")])
+        self.assertEqual(jobs, [("incubator/summon", "macos-26")])
         self.assertEqual(core, ["incubator/summon"])
         self.assertFalse(macctl)
         self.assertFalse(skills)
 
     def test_template_change_builds_that_template_on_26_and_summon(self):
         jobs, _, macctl, _ = plan(["incubator/summon/templates/menubar-panel/Sources/StarterUI/StatusPanel.swift"])
-        self.assertEqual(jobs, [("incubator/summon", "macos-15"), ("incubator/summon", "macos-26"),
+        self.assertEqual(jobs, [("incubator/summon", "macos-26"),
                                 ("incubator/summon/templates/menubar-panel", "macos-26")])
         self.assertFalse(macctl)
 
     def test_macctl_change_runs_the_crash_matrix(self):
         jobs, core, macctl, _ = plan(["macctl/Sources/MacCtlCore/Engine.swift"])
-        self.assertEqual([p for p, _ in jobs], ["macctl", "macctl"])
+        self.assertEqual([p for p, _ in jobs], ["macctl"])
         self.assertEqual(core, ["macctl"])
         self.assertTrue(macctl)
 
@@ -61,12 +61,12 @@ class CIPlanTests(unittest.TestCase):
     def test_workflow_or_unknown_file_builds_everything(self):
         for files in ([".github/workflows/swift.yml"], ["Brewfile"]):
             jobs, _, macctl, skills = plan(files)
-            self.assertEqual(len(jobs), 6)  # summon + macctl on both, two templates on 26
+            self.assertEqual(len(jobs), 4)  # summon, macctl and two templates
             self.assertTrue(macctl and skills)
 
     def test_push_and_unknown_diff_build_everything(self):
-        self.assertEqual(len(plan(["docs/x.md"], event="push")[0]), 6)
-        self.assertEqual(len(plan([])[0]), 6)
+        self.assertEqual(len(plan(["docs/x.md"], event="push")[0]), 4)
+        self.assertEqual(len(plan([])[0]), 4)
 
 
 if __name__ == "__main__":

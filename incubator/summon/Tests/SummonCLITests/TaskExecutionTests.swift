@@ -289,6 +289,34 @@ struct TaskExecutionTests {
         }
     }
 
+    /// A process being started briefly holds a copy of every open descriptor, the lock's included.
+    @Test func aReleasedLeaseIsFreeWhileOtherProcessesStart() async throws {
+        let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: home) }
+        let file = TaskRunLease.file(SummonPaths(home: home), task: "busy-mac")
+        let starters = (0..<4).map { _ in
+            Thread {
+                while !Thread.current.isCancelled {
+                    let process = Process()
+                    process.executableURL = URL(fileURLWithPath: "/usr/bin/true")
+                    guard (try? process.run()) != nil else { return }
+                    process.waitUntilExit()
+                }
+            }
+        }
+        starters.forEach { $0.start() }
+        defer { starters.forEach { $0.cancel() } }
+        var stillHeld = 0
+        for _ in 0..<300 {
+            let lease = try await FileLease.acquire(file)
+            // Long enough for a starting process to copy the descriptor.
+            try await Task.sleep(for: .microseconds(500))
+            lease.release()
+            do { try FileLease.acquireSync(file, timeout: 0).release() } catch is FileLeaseError { stillHeld += 1 }
+        }
+        #expect(stillHeld == 0)
+    }
+
     @MainActor @Test func slowNotificationRunsAfterTheLeaseAndIsBounded() async throws {
         let home = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: home) }

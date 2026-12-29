@@ -69,7 +69,7 @@ scripts/bundle.sh && open build/<App>.app                # new flows, permission
 Write the manual checklist (permission prompts, admin prompts) unticked into the PR.
 
 SummonOS's public workspace uses selective hosted CI: a PR tests changed packages, template changes also select
-Summon, and `main`/manual runs test everything. Summon/macctl use macOS 15/26; raw templates use macOS 26.
+Summon, and `main`/manual runs test everything. All packages run on macOS 26.
 The separate generated-project matrix currently covers menubar, menubar-panel, app, cli and screensaver; it
 does not validate all nine starter bundles. See [tooling/CI reference](tools.md#ci-plansh) before choosing checks.
 
